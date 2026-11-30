@@ -1226,7 +1226,6 @@ function setupCategoryView() {
 function goToCategory(category) {
     console.log("goToCategory called with:", category);
     
-    // Navigate to categories page
     var navItems = document.querySelectorAll('.nav-item');
     var categoriesSection = document.getElementById('categoriesSection');
     var homeSection = document.getElementById('homeSection');
@@ -1234,13 +1233,11 @@ function goToCategory(category) {
     var accountSection = document.getElementById('accountSection');
     var userSection = document.getElementById('userSection');
     
-    // Hide all sections
     if (homeSection) homeSection.style.display = 'none';
     if (searchSection) searchSection.style.display = 'none';
     if (accountSection) accountSection.style.display = 'none';
     if (categoriesSection) categoriesSection.style.display = 'block';
     
-    // Update nav active state
     navItems.forEach(function(item) {
         if (item.dataset.page === 'categories') {
             item.classList.add('active');
@@ -1251,10 +1248,8 @@ function goToCategory(category) {
     
     if (userSection) userSection.style.display = 'block';
     
-    // Refresh categories
     displayCategories();
     
-    // Find and click the matching category
     setTimeout(function() {
         var categoryBtns = document.querySelectorAll('#categoriesList .category-btn');
         var found = false;
