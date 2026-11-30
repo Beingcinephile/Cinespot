@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>CINE SPOT - Movie Guide</title>
     <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="maintenance.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -13,22 +14,18 @@
         <button id="adminPanelBtn" class="admin-btn">🔧 Admin</button>
     </header>
 
-    <!-- ===== COMPACT GLASSY LOGIN PANEL ===== -->
     <div id="userSection" class="user-section">
         <div id="loggedOutView">
             <h3>Welcome, <span id="welcomeUsername">Guest</span></h3>
-            
             <div class="login-form">
                 <label>Enter Username</label>
                 <div class="input-group">
                     <input type="text" id="dummyUsername" placeholder="Enter Username" autocomplete="off">
                 </div>
-                
                 <label>Enter Password</label>
                 <div class="input-group">
                     <input type="password" id="dummyPassword" placeholder="Enter Password">
                 </div>
-                
                 <button id="loginBtn">✨ Sign In</button>
             </div>
         </div>
@@ -40,10 +37,7 @@
         </div>
     </div>
 
-    <!-- HOME SECTION -->
     <div id="homeSection">
-        
-        <!-- FEATURED MOVIES HORIZONTAL SLIDER -->
         <div class="featured-slider-section">
             <h3>⭐ Featured Movies</h3>
             <div class="slider-wrapper">
@@ -54,7 +48,6 @@
             <div class="slider-dots" id="featuredDots"></div>
         </div>
 
-        <!-- All Movies Grid -->
         <div class="movies-section">
             <div class="movies-header">
                 <h2>🎥 All Movies</h2>
@@ -63,7 +56,6 @@
         </div>
     </div>
 
-    <!-- SEARCH SECTION (hidden by default) -->
     <div id="searchSection" style="display:none">
         <div class="search-section">
             <div class="search-box-full">
@@ -73,7 +65,6 @@
         </div>
     </div>
 
-    <!-- CATEGORIES SECTION (hidden by default) -->
     <div id="categoriesSection" style="display:none">
         <div class="category-section">
             <div class="category-header">
@@ -86,7 +77,6 @@
         </div>
     </div>
 
-    <!-- MY ACCOUNT SECTION (hidden by default) -->
     <div id="accountSection" style="display:none">
         <div class="favorites-section">
             <h3>⭐ My Favorites</h3>
@@ -94,18 +84,15 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
     <div class="footer">
         <p>MADE BY CINEPHILES FOR CINEPHILES</p>
     </div>
 
-    <!-- Floating Request Button -->
     <button class="floating-request-btn" onclick="openRequestPanel('')" title="Request Movie/Series">
         📩
         <span class="tooltip">Request Movie</span>
     </button>
 
-    <!-- BOTTOM NAVIGATION BAR -->
     <div class="bottom-nav">
         <div class="nav-item active" data-page="home">
             <span class="nav-icon">🏠</span>
@@ -125,7 +112,6 @@
         </div>
     </div>
 
-    <!-- ===== PREMIUM LOADING SPINNER ===== -->
     <div id="loadingIndicator" class="loading-overlay">
         <div class="loading-container">
             <div class="loading-spinner-premium">
@@ -144,6 +130,7 @@
     </div>
 
     <script src="config.js"></script>
+  <script src="maintenance.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
