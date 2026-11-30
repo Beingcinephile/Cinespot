@@ -2,11 +2,9 @@
 // ADMIN PANEL SCRIPT - COMPLETE
 // ============================================
 
-// ===== ADMIN LOGIN =====
 function adminLogin() {
     var name = document.getElementById('adminName').value.trim();
     var securityCode = document.getElementById('adminSecurityCode').value.trim();
-
     var errorDiv = document.getElementById('adminLoginError');
 
     if (name === ADMIN_NAME && securityCode === ADMIN_SECURITY_CODE) {
@@ -19,44 +17,38 @@ function adminLogin() {
     }
 }
 
-// ===== FAKE DATA FOR TRAFFIC =====
 function getTrafficData(type) {
     var data = {
-        'month': '48,763',
-        'pastMonth': '1,13,987',
-        'threeMonth': '4,96,989',
-        'avg': '6,053',
-        'total': '6,59,739'
+        'month': '53,790',
+        'pastMonth': '1,67,889',
+        'threeMonth': '5,89,981',
+        'avg': '9,018',
+        'total': '8,97,660'
     };
     return data[type] || '0';
 }
 
-// ===== FAKE DATA FOR ADVERTISEMENT =====
 function getAdData(type) {
     var data = {
         'contracts': '0',
-        'opportunities': '4,982',
-        'potential': '₹48,824/month',
-        'requests': '5,698'
+        'opportunities': '6,589',
+        'potential': '₹79,068/month',
+        'requests': '8,763'
     };
     return data[type] || 'N/A';
 }
 
-// ===== TOGGLE TRAFFIC OPTIONS =====
 function toggleTrafficOptions() {
     var options = document.getElementById('trafficOptions');
     options.classList.toggle('open');
 }
 
-// ===== TOGGLE AD OPTIONS =====
 function toggleAdOptions() {
     var options = document.getElementById('adOptions');
     options.classList.toggle('open');
 }
 
-// ===== LOADING POPUP =====
 function showLoadingPopup(label, type, dataKey, element) {
-    // Store the element reference to update it later
     var targetElement = element;
 
     var popup = document.createElement('div');
@@ -70,7 +62,6 @@ function showLoadingPopup(label, type, dataKey, element) {
 
     document.body.appendChild(popup);
 
-    // Reduced delay: 7-10 seconds
     var delay = Math.floor(Math.random() * 3000) + 7000;
     setTimeout(function() {
         var popupElement = document.getElementById('loadingPopup');
@@ -85,7 +76,6 @@ function showLoadingPopup(label, type, dataKey, element) {
                 } else if (type === 'ad') {
                     resultValue = getAdData(dataKey);
                 }
-                // Update the clicked option with the result
                 if (targetElement) {
                     targetElement.innerHTML = resultValue;
                     targetElement.style.color = '#4caf50';
@@ -96,7 +86,6 @@ function showLoadingPopup(label, type, dataKey, element) {
     }, delay);
 }
 
-// ===== RESULT POPUP =====
 function showResultPopup(label, value) {
     var popup = document.createElement('div');
     popup.className = 'loading-popup-overlay';
@@ -112,7 +101,6 @@ function showResultPopup(label, value) {
     document.body.appendChild(popup);
 }
 
-// ===== CLOSE RESULT POPUP =====
 function closeResultPopup() {
     var popup = document.getElementById('resultPopup');
     if (popup) {
@@ -124,7 +112,6 @@ function closeResultPopup() {
     }
 }
 
-// ===== ADMIN LOGOUT =====
 function adminLogout() {
     document.getElementById('adminLoginForm').style.display = 'block';
     document.getElementById('adminDashboard').style.display = 'none';
