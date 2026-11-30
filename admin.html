@@ -7,299 +7,48 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        .admin-container {
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .admin-title {
-            font-size: 28px;
-            font-weight: 800;
-            text-align: center;
-            background: linear-gradient(135deg, #ffffff, #ffd700);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 30px;
-        }
-
-        .admin-login-box {
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 30px 24px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        }
-
-        .admin-field {
-            margin-bottom: 16px;
-        }
-
-        .admin-field label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.5);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-
-        .admin-field input {
-            width: 100%;
-            padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: white;
-            font-size: 14px;
-            transition: all 0.3s;
-        }
-
-        .admin-field input:focus {
-            outline: none;
-            border-color: rgba(255, 215, 0, 0.4);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .admin-field input::placeholder {
-            color: rgba(255, 255, 255, 0.25);
-        }
-
-        .admin-login-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #ffd700, #f5a623);
-            border: none;
-            border-radius: 12px;
-            color: #000;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 10px;
-        }
-
-        .admin-login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
-        }
-
-        #adminDashboard {
-            display: none;
-        }
-
-        .dashboard-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-top: 20px;
-        }
-
-        .dashboard-card {
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(16px);
-            border-radius: 16px;
-            padding: 18px 20px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-        }
-
-        .dashboard-card:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateX(6px);
-            border-color: rgba(255, 215, 0, 0.2);
-        }
-
-        .dashboard-card .card-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .dashboard-card .card-icon {
-            font-size: 24px;
-            width: 48px;
-            height: 48px;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .dashboard-card .card-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .dashboard-card .card-subtitle {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.4);
-            margin-top: 2px;
-        }
-
-        .dashboard-card .card-arrow {
-            font-size: 20px;
-            color: rgba(255, 255, 255, 0.2);
-        }
-
-        .traffic-options {
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 10px;
-            padding-left: 10px;
-        }
-
-        .traffic-options.open {
-            display: flex;
-        }
-
-        .traffic-option {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(12px);
-            border-radius: 14px;
-            padding: 14px 18px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s;
-        }
-
-        .traffic-option:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 215, 0, 0.2);
-        }
-
-        .traffic-option .value {
-            color: #ffd700;
-            font-weight: 700;
-            transition: all 0.3s;
-        }
-
-        .traffic-option .value.loaded {
-            color: #4caf50;
-        }
-
-        .admin-footer {
-            text-align: center;
-            margin-top: 20px;
-            color: rgba(255, 255, 255, 0.15);
-            font-size: 11px;
-        }
-
-        .admin-footer button {
-            background: none;
-            border: none;
-            color: rgba(255, 255, 255, 0.3);
-            cursor: pointer;
-            font-size: 12px;
-            padding: 8px 16px;
-            border-radius: 30px;
-            transition: all 0.3s;
-        }
-
-        .admin-footer button:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: #ffd700;
-        }
-
-        /* ===== LOADING POPUP ===== */
-        .loading-popup-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(10px);
-            z-index: 999999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .loading-popup-box {
-            background: rgba(20, 20, 35, 0.9);
-            backdrop-filter: blur(20px);
-            border-radius: 16px;
-            padding: 40px 50px;
-            max-width: 320px;
-            width: 85%;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 3px solid rgba(255, 255, 255, 0.08);
-            border-top: 3px solid #ffd700;
-            border-radius: 50%;
-            animation: spin 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
-            margin: 0 auto 20px auto;
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.05);
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .loading-text {
-            font-size: 16px;
-            font-weight: 600;
-            color: #ffffff;
-            letter-spacing: 0.3px;
-        }
-
-        .result-popup-btn {
-            margin-top: 16px;
-            padding: 8px 28px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 30px;
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .result-popup-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 215, 0, 0.2);
-        }
-
-        @media (max-width: 480px) {
-            .admin-login-box {
-                padding: 20px 16px;
-            }
-            .loading-popup-box {
-                padding: 30px 24px;
-            }
-        }
+        .admin-container { max-width: 520px; margin: 0 auto; padding: 20px; }
+        .admin-title { font-size: 28px; font-weight: 800; text-align: center; background: linear-gradient(135deg, #ffffff, #ffd700); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 30px; }
+        .admin-login-box { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px); border-radius: 24px; padding: 30px 24px; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); }
+        .admin-field { margin-bottom: 16px; }
+        .admin-field label { display: block; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .admin-field input { width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: white; font-size: 14px; transition: all 0.3s; }
+        .admin-field input:focus { outline: none; border-color: rgba(255, 215, 0, 0.4); background: rgba(255, 255, 255, 0.08); }
+        .admin-field input::placeholder { color: rgba(255, 255, 255, 0.25); }
+        .admin-login-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #ffd700, #f5a623); border: none; border-radius: 12px; color: #000; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.3s; margin-top: 10px; }
+        .admin-login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3); }
+        #adminDashboard { display: none; }
+        .dashboard-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+        .dashboard-card { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(16px); border-radius: 16px; padding: 18px 20px; border: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15); }
+        .dashboard-card:hover { background: rgba(255, 255, 255, 0.1); transform: translateX(6px); border-color: rgba(255, 215, 0, 0.2); }
+        .dashboard-card .card-left { display: flex; align-items: center; gap: 14px; }
+        .dashboard-card .card-icon { font-size: 24px; width: 48px; height: 48px; background: rgba(255, 255, 255, 0.06); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .dashboard-card .card-title { font-size: 16px; font-weight: 700; color: #ffffff; }
+        .dashboard-card .card-subtitle { font-size: 12px; color: rgba(255, 255, 255, 0.4); margin-top: 2px; }
+        .dashboard-card .card-arrow { font-size: 20px; color: rgba(255, 255, 255, 0.2); }
+        .traffic-options { display: none; flex-direction: column; gap: 10px; margin-top: 10px; padding-left: 10px; }
+        .traffic-options.open { display: flex; }
+        .traffic-option { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border-radius: 14px; padding: 14px 18px; border: 1px solid rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.85); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s; }
+        .traffic-option:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 215, 0, 0.2); }
+        .traffic-option .value { color: #ffd700; font-weight: 700; transition: all 0.3s; }
+        .traffic-option .value.loaded { color: #4caf50; }
+        .admin-footer { text-align: center; margin-top: 20px; color: rgba(255, 255, 255, 0.15); font-size: 11px; }
+        .admin-footer button { background: none; border: none; color: rgba(255, 255, 255, 0.3); cursor: pointer; font-size: 12px; padding: 8px 16px; border-radius: 30px; transition: all 0.3s; }
+        .admin-footer button:hover { background: rgba(255, 255, 255, 0.05); color: #ffd700; }
+        .loading-popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); z-index: 999999; display: flex; align-items: center; justify-content: center; }
+        .loading-popup-box { background: rgba(20, 20, 35, 0.9); backdrop-filter: blur(20px); border-radius: 16px; padding: 40px 50px; max-width: 320px; width: 85%; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6); }
+        .loading-spinner { width: 50px; height: 50px; border: 3px solid rgba(255, 255, 255, 0.08); border-top: 3px solid #ffd700; border-radius: 50%; animation: spin 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; margin: 0 auto 20px auto; box-shadow: 0 0 20px rgba(255, 215, 0, 0.05); }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loading-text { font-size: 16px; font-weight: 600; color: #ffffff; letter-spacing: 0.3px; }
+        .result-popup-btn { margin-top: 16px; padding: 8px 28px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 30px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .result-popup-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 215, 0, 0.2); }
+        @media (max-width: 480px) { .admin-login-box { padding: 20px 16px; } .loading-popup-box { padding: 30px 24px; } }
     </style>
 </head>
 <body>
     <div class="admin-container">
         <h1 class="admin-title">🔧 Admin Panel</h1>
 
-        <!-- Login Form -->
         <div id="adminLoginForm" class="admin-login-box">
             <div class="admin-field">
                 <label>Admin Name</label>
@@ -325,11 +74,8 @@
             <div id="adminLoginError" style="color: #ff6b6b; text-align:center; margin-top: 12px; display:none; font-size:13px;"></div>
         </div>
 
-        <!-- Dashboard -->
         <div id="adminDashboard">
             <div class="dashboard-grid">
-
-                <!-- Traffic Card -->
                 <div class="dashboard-card" onclick="toggleTrafficOptions()">
                     <div class="card-left">
                         <div class="card-icon">🚦</div>
@@ -364,7 +110,6 @@
                     </div>
                 </div>
 
-                <!-- Advertisement Queries Card -->
                 <div class="dashboard-card" onclick="toggleAdOptions()">
                     <div class="card-left">
                         <div class="card-icon">📢</div>
@@ -394,7 +139,6 @@
                         <span class="value">→</span>
                     </div>
                 </div>
-
             </div>
 
             <div class="admin-footer">
