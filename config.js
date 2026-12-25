@@ -18,7 +18,7 @@ const SHEET_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gvi
 const MAINTENANCE_ENABLED = true;
 
 // Reopening date shown on the popup
-const MAINTENANCE_REOPEN_DATE = '27 April 2027, '9:30 PM IST';
+const MAINTENANCE_REOPEN_DATE = '27 April 2027, 9:30 PM IST';
 
 // Preview bypass: ?preview=1 in URL to see the site normally
 const MAINTENANCE_PREVIEW_PARAM = 'preview';
